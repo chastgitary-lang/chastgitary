@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вечное сияние творческого ума</title>
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --text-color: #2c2a29;
+            --accent-color: #8b5a2b;
+            --card-bg: #ffffff;
+            --border-color: #e6e1d8;
+            --muted-text: #7a7571;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1918;
+            --text-color: #e0dcd3;
+            --accent-color: #c89666;
+            --card-bg: #242321;
+            --border-color: #363432;
+            --muted-text: #9c968e;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 0.5rem 0.8rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        nav button.active, nav button:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        article {
+            background: var(--card-bg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-weight: normal;
+        }
+
+        .poem {
+            white-space: pre-line;
+            font-size: 1.1rem;
+        }
+
+        .prose p {
+            text-indent: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Стили для раздела Мысли */
+        .thought-date {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            margin-bottom: 0.8rem;
+            display: block;
+            font-style: italic;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--accent-color);
+            margin: 1.2rem 0;
+            padding: 0.5rem 0 0.5rem 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        audio {
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+/* --- ВСТАВЛЯТЬ СЮДА --- */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    margin: 1rem 0;
+    background: #000;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+/* ---------------------- */
+/* Стиль плашки 18+ */
+.age-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--muted-text);
+    padding: 0.4rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+/* Всплывающее окно 18+ */
+.age-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+.age-modal-content {
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.age-modal-content h3 {
+    color: var(--accent-color);
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+.age-modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+.age-btn-yes {
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.age-btn-no {
+    background: transparent;
+    color: var(--muted-text);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+}
+/* Стили для лайков и комментариев */
+.interactions {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.like-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+}
+
+.like-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.like-btn.liked {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+.comments-box {
+    margin-top: 1.2rem;
+}
+
+.comment-list {
+    margin-bottom: 1rem;
+}
+
+.comment-item {
+    background: var(--bg-color);
+    border-left: 2px solid var(--accent-color);
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+}
+
+.comment-author {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.comment-form input, .comment-form textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    resize: vertical;
+}
+
+.comment-form button {
+    align-self: flex-start;
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+}
+
+.comment-form button:hover {
+    opacity: 0.85;
+}
+
+
+</style>
+</head>
+
+<body>
+  <div id="ageModal" class="age-modal">
+    <div class="age-modal-content">
+        <h3>18+</h3>
+        <p>На этом сайте публикуются авторские произведения, в которых иногда встречается ненормативная лексика.</p>
+        <p>Пожалуйста, подтвердите, что вам уже исполнилось 18 лет.</p>
+        <div class="age-modal-buttons">
+            <button class="age-btn-yes" onclick="confirmAge()">Мне есть 18 лет</button>
+            <button class="age-btn-no" onclick="denyAge()">Покинуть сайт</button>
+        </div>
+    </div>
+</div>
+
+
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Сменить тему</button>
+    <div class="age-badge" title="Материалы предназначены для лиц старше 18 лет">18+</div>
+
+    <header>
+        <h1>Нави Венегрут</h1>
+        <div class="subtitle">Переживания, застывшие в прозе, музыке, стихах</div>
+        <nav>
+            <button class="active" onclick="showSection('poetry', this)">Стихи</button>
+            <button onclick="showSection('prose', this)">Проза</button>
+            <button onclick="showSection('songs', this)">Песни</button>
+            <button onclick="showSection('thoughts', this)">Мысли</button>
+            <button onclick="showSection('about', this)">Об авторе</button>
+            <button onclick="showSection('videos', this)">Видео</button>
+            <button onclick="showSection('lessons', this)">Уроки гитары</button>
+
+
+        </nav>
+    </header>
+
+    <main>
+        <!-- РАЗДЕЛ СТИХИ -->
+        <section id="poetry" class="section active">
+            <article>
+                <h2>Сожаление</h2>
+                <div class="poem">
+                  Я хочу с тобой переспать,
+Целовать в ярко-красные губы,
+И помадой твоей измарать
+Желтеющие от курева зубы.
+
+Наша страсть будет длиться всю ночь,
+И ещё пару раз на рассвете,
+А потом ты выбежишь прочь, -
+И я снова один в целом свете.
+
+Через день, когда я позвоню,
+Ты и пальцем не тронешь трубку,
+И я вынужден буду нанять
+Неудобную проститутку.
+
+Но и ты, не приняв мой звонок,
+Не добудешь ни злато, ни лавр:
+Тебя снова оттрахает тот,
+Кто ревнив, как тот самый мавр.
+
+Много в мире таких как мы:
+После ночи любви расставшихся,
+Не сумевших её распознать,
+И привычке навеки отдавшихся.
+
+                </div>
+            </article>
+            <article>
+    <h2>Про Машу</h2>
+    <div class="poem">
+      Я любил тебя очень давно -
+Прям с тех пор, как ты опоздала.
+Опоздала на пару, входя,
+Ты какую-то глупость сказала.
+
+Ну а я, - тогда робкий студент,
+Отодвинулся в лево - ты села и,
+Обдав ароматом духов,
+Прямо в сердце моё залетела.
+
+И с тех пор начались мытарства:
+За тобой я как агнец с поводкой,
+А в душе я бушующий лев
+С чёрной гривой и чёрной бородкой.
+
+Только ты не спешила раскрыть
+Предо мною страстные объятья.
+Ты играла со мной как с щенком,
+Как Монро Мерлин с полами платья.
+
+Так прошло больше тысячи дней -
+Полюбила ты, но другого…
+Моя жизнь теперь словно тень,
+Хотя знаешь... мне и так не хуёво.
+
+    </div>
+</article>
+
+        </section>
+
+        <!-- РАЗДЕЛ ПРОЗА -->
+        <section id="prose" class="section">
+            <article class="prose">
+                <h2>Старый маяк</h2>
+                <p>Море в тот вечер было удивительно спокойным, словно затаило дыхание перед долгой зимой. Смотритель поднялся по винтовой лестнице на самый верх и зажёг лампу.</p>
+                <p>Тёплый луч разрезал густые сумерки, указав путь одинокому кораблю на горизонте. Иногда человеку нужно совсем немного — лишь знать, что где-то на берегу его ждут.</p>
+            </article>
+        </section>
+
+        <!-- РАЗДЕЛ ПЕСНИ -->
+        <section id="songs" class="section">
+            <article>
+                <h2>Осенняя песня</h2>
+                <audio controls>
+                    <source src="Autumn.mp3" type="audio/mpeg">
+                    Ваш браузер не поддерживает аудиоэлемент.
+                </audio>
+                <div class="poem">
+                    <strong>Лирика</strong>
+  Поля давно пусты,
+  Опали все кусты,
+  И журавли летят,
+  Уставившись друг другу в зад.
+  В такие дни тоска,
+  Как по мозгам доска,
+  И кошки на душе
+  Скребут, ведь осень же уже пришла
+
+  Припев
+
+  На миг, как сон, как бриг,
+  И мы с тобой оставим лето за кормой.
+
+  Прохладная пастель,
+  Помятая постель,
+  И с бергамотом чай -
+  Давай, братуха, выручай!
+  Куда ни кинешь взор -
+  Саврасовский колор,
+  И утренний туман мне говорит,
+  Что осень вновь пришла
+
+  Припев
+
+  На миг, как сон, как бриг,
+  И мы с тобой оставим лето за кормой.
+
+  Bridge
+
+  Смоют слёзы дождей
+  Пыль далёких дорог.
+  Осень - это мой друг,
+  Осень - это мой рок.
+
+  Поля пусты давно,
+  И воздух, как вино,
+  Он пряный и густой,
+  Дурманит нас с тобой.
+  Его мы жадно пьём,
+  И с жадностью живём.
+  Всё потому, мой друг,
+  Что осень нам с тобой
+  Явилась вдруг
+
+  Припев
+
+  На миг, как сон, как бриг,
+  И мы с тобой оставим лето за кормой.
+
+
+                </div>
+            </article>
+        </section>
+        <!-- РАЗДЕЛ ВИДЕО -->
+        <section id="videos" class="section">
+            <article>
+                <h2>Ты любишь дождь</h2>
+                <div class="video-wrapper">
+                    <iframe src="https://vk.ru/video_ext.php?oid=862386426&id=456239032&autoplay=1" width="853" height="480" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>Творческий процесс. Рождение песни...</p>
+            </article>
+        </section>
+
+        <!-- РАЗДЕЛ УРОКИ ГИТАРЫ -->
+        <section id="lessons" class="section">
+            <article>
+                <h2>Урок 1. Постановка рук и первые аккорды</h2>
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="lesson1.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+                <p>Разбираем базовую посадку, постановку левой и правой руки и переходы между первыми открытыми аккордами.</p>
+            </article>
+        </section>
+
+        <!-- НОВЫЙ РАЗДЕЛ: МЫСЛИ -->
+        <section id="thoughts" class="section">
+            <article>
+                <span class="thought-date">14 ноября 2026</span>
+                <h2>О тишине и словах</h2>
+                <p>Иногда кажется, что самые важные вещи невозможно произнести вслух — они слишком хрупкие для обычной речи. Именно поэтому люди и придумывают музыку или стихи: чтобы передать интонацию души, не разрушив её.</p>
+                <blockquote>
+                    «Тишина — это не отсутствие звуков, а пространство, в котором наконец-то можно услышать самого себя».
+                </blockquote>
+            </article>
+
+            <article>
+                <span class="thought-date">2 ноября 2026</span>
+                <h2>Короткая заметка</h2>
+                <p>Мы часто торопимся дописать главу, не замечая, что вся прелесть книги заключается в самом процессе чтения.</p>
+            </article>
+        </section>
+
+        <!-- РАЗДЕЛ ОБ АВТОРЕ -->
+        <section id="about" class="section">
+            <article>
+                <h2>Немного о себе</h2>
+                <p>Добро пожаловать в моё творческое пространство. Здесь собраны тексты, мелодии и размышления, записанные в разные годы. Буду рад вашим откликам!</p>
+                <p><strong>Связаться со мной:</strong> <a href="mailto:chastgitary@gmail.com" style="color: var(--accent-color);"<a>chastgitary@gmail.com</a> | Telegram: @username</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+      <footer>
+  © 2026 Имя Автора. Все права защищены.<br>
+  <small style="display: inline-block; margin-top: 0.5rem; opacity: 0.8;">
+      18+ Материалы сайта предназначены для совершеннолетней аудитории. В некоторых произведениях может встречаться ненормативная лексика.
+  </small>
+</footer>
+
+    </footer>
+
+    <script>
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+            }
+        }
+        // Проверка возраста при входе
+if (sessionStorage.getItem('ageConfirmed') === 'true') {
+    document.getElementById('ageModal').style.display = 'none';
+}
+function confirmAge() {
+    sessionStorage.setItem('ageConfirmed', 'true');
+    document.getElementById('ageModal').style.display = 'none';
+}
+function denyAge() {
+    window.location.href = 'https://ya.ru';
+}
+
+// Автоматическое добавление лайков и комментариев ко всем произведениям
+document.querySelectorAll('article').forEach((article, index) => {
+    if (article.getAttribute('data-no-comments') === 'true') return;
+
+    const title = article.querySelector('h2') ? article.querySelector('h2').innerText : 'post-' + index;
+    const storageKey = 'art_site_' + title;
+
+    const container = document.createElement('div');
+    container.className = 'interactions';
+    container.innerHTML = `
+        <button class="like-btn" type="button">♥ Нравится (<span class="like-count">0</span>)</button>
+        <div class="comments-box">
+            <div class="comment-list"></div>
+            <form class="comment-form">
+                <input type="text" placeholder="Ваше имя" required>
+                <textarea rows="2" placeholder="Оставить отклик..." required></textarea>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    `;
+    article.appendChild(container);
+
+    let data = JSON.parse(localStorage.getItem(storageKey)) || { likes: 0, liked: false, comments: [] };
+
+    const likeBtn = container.querySelector('.like-btn');
+    const likeCount = container.querySelector('.like-count');
+    const commentList = container.querySelector('.comment-list');
+    const form = container.querySelector('.comment-form');
+
+    function render() {
+        likeCount.innerText = data.likes;
+        if (data.liked) {
+            likeBtn.classList.add('liked');
+        } else {
+            likeBtn.classList.remove('liked');
+        }
+
+        commentList.innerHTML = '';
+        data.comments.forEach(c => {
+            const div = document.createElement('div');
+            div.className = 'comment-item';
+            div.innerHTML = `<div class="comment-author">${c.author}</div><div>${c.text}</div>`;
+            commentList.appendChild(div);
+        });
+    }
+
+    likeBtn.addEventListener('click', () => {
+        if (data.liked) {
+            data.likes--;
+            data.liked = false;
+        } else {
+            data.likes++;
+            data.liked = true;
+        }
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        render();
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = form.querySelector('input').value.trim();
+        const text = form.querySelector('textarea').value.trim();
+        if (author && text) {
+            data.comments.push({ author, text });
+            localStorage.setItem(storageKey, JSON.stringify(data));
+            form.reset();
+            render();
+        }
+    });
+
+    render();
+});
+
+    </script>
+
+</body>
+</html>
