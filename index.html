@@ -514,24 +514,39 @@
   На миг, как сон, как бриг,
   И мы с тобой оставим лето за кормой.
 
-
                 </div>
             </article>
         </section>
         <!-- РАЗДЕЛ ВИДЕО -->
-  <section id="videos" class="section">
-      <article>
-          <h2>Ты любишь дождь</h2>
-          <div class="video-wrapper">
-              <iframe src="https://vk.com/video_ext.php?oid=862386426&id=456239032" allow="encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe>
-          </div>
-          <p>Творческий процесс. Рождение песни...</p>
-          <p style="font-size: 0.9rem; margin-top: 0.5rem;">
-              Если видео не загружается в плеере, <a href="https://vk.com/video862386426_456239032" target="_blank" style="color: var(--accent-color);">смотрите его напрямую ВКонтакте ↗</a>
-          </p>
-      </article>
-  </section>
+        <section id="videos" class="section">
+            <article>
+                <h2>Ты любишь дождь</h2>
 
+                <!-- 1. ОСНОВНОЙ ПЛЕЕР (VK Видео) -->
+                <div class="video-wrapper">
+                    <iframe src="https://vk.com" allow="encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe>
+                </div>
+
+                <p>Творческий процесс. Рождение песни...</p>
+
+                <p style="font-size: 0.88rem; color: var(--muted-text); margin-top: 0.8rem;">
+                    💡 <em>Примечание: если плеер ВК не загружается, попробуйте отключить VPN или откройте запасную версию ниже.</em>
+                </p>
+
+                <!-- 2. ДОПОЛНИТЕЛЬНЫЙ ЗАПАСНОЙ ПЛЕЕР (Ваш сжатый файл) -->
+                <details style="margin-top: 0.8rem; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.6rem 1rem; background: var(--bg-color);">
+                    <summary style="cursor: pointer; color: var(--accent-color); font-size: 0.95rem;">
+                        ▶ Запасной плеер (работает с VPN и без регистрации)
+                    </summary>
+                    <div class="video-wrapper" style="margin-top: 1rem; margin-bottom: 0.2rem;">
+                        <video controls preload="none">
+                            <source src="Ti_lubishD_small.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    </div>
+                </details>
+            </article>
+        </section>
 
         <!-- РАЗДЕЛ УРОКИ ГИТАРЫ -->
         <section id="lessons" class="section">
